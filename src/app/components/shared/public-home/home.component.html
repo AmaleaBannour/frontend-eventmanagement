@@ -1,0 +1,73 @@
+<app-header></app-header>
+
+<div class="home-page">
+  <div class="slider-section">
+    <div *ngIf="isLoading" class="loading-spinner">
+      <i class="fas fa-spinner fa-spin"></i> جاري تحميل السلايدات...
+    </div>
+    <swiper-container
+      *ngIf="!isLoading"
+      [slidesPerView]="1"
+      [pagination]="true"
+      [loop]="true"
+      [autoplay]="{
+        delay: 2000,
+        disableOnInteraction: false
+      }"
+      [speed]="500"
+    >
+      <swiper-slide *ngFor="let slide of slides">
+        <img
+          [src]="getImageUrl(slide.image_path)"
+          [alt]="slide.title"
+          class="slider-image"
+        />
+        <div class="slide-content">
+          <h2>{{ slide.title }}</h2>
+          <p>{{ slide.description }}</p>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <div class="intro-section">
+    <div class="intro-content">
+      <h1>الحركة الوطنية للبناء (NBM)</h1>
+      <p>
+        منظمة غير حكومية تعمل في سوريا بهدف أساسي هو تعزيز التنمية الاجتماعية
+        والثقافية والتعليمية من خلال جهود تعاونية وشاملة. تأسست هذه الحركة
+        لتلبية الاحتياجات الملحة المتعلقة بإعادة البناء وتمكين المجتمعات، وتسعى
+        إلى إنشاء منصة للحوار البنّاء، وإشراك الشباب، وتعزيز النمو المجتمعي.
+      </p>
+    </div>
+  </div>
+
+  <div class="focus-areas">
+    <h2>مجالات التركيز في بناء المجتمع</h2>
+    <div class="focus-grid">
+      <div class="focus-card" *ngFor="let area of focusAreas">
+        <h3>{{ area.title }}</h3>
+        <p>{{ area.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="vision-mission">
+    <div class="vm-card">
+      <h3>رؤيتنا</h3>
+      <p>
+        مجتمع متماسك يعمل على إعادة بناء سوريا من خلال تمكين الأفراد وتعزيز
+        التعاون بين جميع شرائح المجتمع.
+      </p>
+    </div>
+    <div class="vm-card">
+      <h3>رسالتنا</h3>
+      <p>
+        إشراك الشباب في عملية التنمية المجتمعية من خلال برامج تعليمية وثقافية
+        واجتماعية تساهم في بناء مستقبل أفضل.
+      </p>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

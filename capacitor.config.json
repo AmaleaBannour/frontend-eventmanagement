@@ -1,0 +1,11 @@
+{
+  "appId": "com.example.app",  
+  "appName": "EventsManagement", 
+  "webDir": "dist", 
+  "bundledWebRuntime": false,
+  "plugins": {
+    "BarcodeScanner": {
+      "cameraPermission": "يستخدم لمسح QR Codes في الفعاليات"
+    }
+  }
+}

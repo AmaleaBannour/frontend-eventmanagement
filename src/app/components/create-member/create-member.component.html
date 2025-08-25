@@ -1,0 +1,52 @@
+<div class="dashboard-form-container">
+  <div class="task-form">
+    <h2>إنشاء عضو جديد</h2>
+
+    <form (ngSubmit)="createMember()">
+      <div class="form-group">
+        <label for="name">الاسم:</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="member.name"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني:</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="member.email"
+          name="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">كلمة المرور:</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="member.password"
+          name="password"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">إنشاء عضو</button>
+      </div>
+    </form>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>

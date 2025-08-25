@@ -1,0 +1,35 @@
+.sidebar {
+  width: 250px;
+  background-color: #34495e;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+}
+
+.sidebar-link {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 10px 15px;
+  border: 2px solid #1abc9c;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #1abc9c;
+  color: white;
+}
+
+.sidebar-link.active {
+  background-color: #1abc9c;
+  color: white;
+}

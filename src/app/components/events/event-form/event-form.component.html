@@ -1,0 +1,164 @@
+<div class="task-form-container">
+  <div class="task-form">
+    <h2>إنشاء حدث جديد</h2>
+
+    <div class="form-group">
+      <label>اسم الحدث:</label>
+      <input type="text" [(ngModel)]="event.EventName" required />
+    </div>
+
+    <div class="form-group">
+      <label>نوع الحدث:</label>
+      <select [(ngModel)]="event.EventTypeID" required>
+        <option [ngValue]="null" disabled selected>اختر نوع الحدث...</option>
+        <option *ngFor="let type of eventTypes" [value]="type.EventTypeID">
+          {{ type.EventTypeName }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>التاريخ:</label>
+      <input type="date" [(ngModel)]="event.Date" required />
+    </div>
+
+    <div class="form-group">
+      <label>الموقع:</label>
+      <input type="text" [(ngModel)]="event.Location" required />
+    </div>
+
+    <div class="form-group">
+  <h3>المشاركون</h3>
+  <div *ngFor="let user of participants" class="participant-item">
+    <input 
+  type="checkbox" 
+  [id]="'user_' + user.id"
+  (change)="onParticipantSelect(user.id, ($any($event.target).checked))">
+    <label [for]="'user_' + user.id">{{ user.name }}</label>
+  </div>
+</div>
+
+    <h3>تفاصيل الحدث</h3>
+
+    <div
+      *ngFor="let detail of event.details; let i = index"
+      class="detail-section"
+    >
+      <div class="form-group">
+        <label>نوع التفصيل:</label>
+        <select [(ngModel)]="detail.type" required>
+          <option value="whereTurn">أين الدور</option>
+          <option value="cinemaDay">يوم السينما</option>
+          <option value="underTheKitchenRoof">تحت سقف المطبخ</option>
+          <option value="workshop">ورشة عمل</option>
+          <option value="photoGallery">معرض الصور</option>
+        </select>
+      </div>
+
+      <div *ngIf="detail.type === 'whereTurn'">
+        <div class="form-group">
+          <label>نص السؤال:</label>
+          <textarea [(ngModel)]="detail.questionText" required></textarea>
+        </div>
+      </div>
+
+      <div *ngIf="detail.type === 'underTheKitchenRoof'">
+        <div class="form-group">
+          <label>الأنشطة:</label>
+          <textarea [(ngModel)]="detail.activities" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>المخرجات:</label>
+          <textarea [(ngModel)]="detail.outputs" required></textarea>
+        </div>
+      </div>
+
+      <div *ngIf="detail.type === 'photoGallery'">
+        <div class="form-group">
+          <label>الصور:</label>
+          <div class="file-upload-container">
+            <input
+              type="file"
+              (change)="onFileSelected($event, i)"
+              accept="image/*"
+              multiple
+              class="file-input"
+              id="photoUpload{{ i }}"
+            />
+            <label for="photoUpload{{ i }}" class="file-upload-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              اختر الصور
+            </label>
+            <div *ngIf="detail.photos?.length > 0" class="selected-files">
+              تم اختيار {{ detail.photos.length }} صورة
+            </div>
+          </div>
+          <div *ngIf="detail.photoPreviews?.length > 0" class="image-previews">
+            <div
+              *ngFor="let preview of detail.photoPreviews"
+              class="image-preview"
+            >
+              <img [src]="preview" alt="معاينة الصورة" />
+              <button
+                type="button"
+                class="remove-preview"
+                (click)="removePreview(i, preview)"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="showWorkshopDetails(event.EventTypeID)">
+        <div *ngIf="detail.type === 'workshop'">
+          <div class="form-group">
+            <label>اسم الورشة:</label>
+            <input type="text" [(ngModel)]="detail.workshopName" required />
+          </div>
+
+          <div class="form-group">
+            <label>الميسر:</label>
+            <input type="text" [(ngModel)]="detail.facilitator" required />
+          </div>
+
+          <div class="form-group">
+            <label>الموقع:</label>
+            <input type="text" [(ngModel)]="detail.location" required />
+          </div>
+        </div>
+      </div>
+      <div *ngIf="detail.type === 'cinemaDay'">
+        <div class="form-group">
+          <label>اسم الفيلم:</label>
+          <input type="text" [(ngModel)]="detail.movieName" required />
+        </div>
+        <div class="form-group">
+          <label>عدد الحضور:</label>
+          <input type="number" [(ngModel)]="detail.audienceCount" required />
+        </div>
+
+        <div class="form-group">
+          <label>التعليقات:</label>
+          <textarea [(ngModel)]="detail.feedback" required></textarea>
+        </div>
+      </div>
+
+      <button type="button" (click)="removeDetail(i)" class="remove-btn">
+        حذف التفصيل
+      </button>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="addDetail()" class="add-btn">
+        إضافة تفصيل جديد
+      </button>
+
+      <button type="submit" (click)="onSubmit()" class="submit-btn">
+        إنشاء الحدث
+      </button>
+    </div>
+  </div>
+</div>

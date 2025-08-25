@@ -1,0 +1,53 @@
+<div class="dashboard-list-container">
+  <div class="task-list">
+    <div class="list-header">
+      <h2>قائمة الأحداث</h2>
+
+      <div class="header-controls">
+        <a [routerLink]="['/dashboard/new-event']" class="add-btn">
+          <i class="fas fa-plus"></i> إضافة حدث جديد
+        </a>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>الاجراءات</th>
+            <th>الموقع</th>
+            <th>التاريخ</th>
+            <th>اسم الحدث</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let event of events">
+            <td class="actions-cell">
+            <div class="action-buttons">
+            
+              <a 
+                [routerLink]="['/events', event.EventID, 'outputs']" 
+                class="outputs-btn"
+                title="إدارة مخرجات الحدث">
+                <i class="fas fa-tasks"></i>
+                <span class="btn-text">المخرجات</span>
+              </a>
+              <button
+                (click)="deleteEvent(event.EventID)"
+                class="delete-btn"
+                title="حذف الحدث"
+              >
+                <i class="fas fa-trash-alt"></i>
+                <span class="btn-text">حذف</span>
+              </button>
+            </div>
+            </td>
+            <td>{{ event.Location }}</td>
+            <td>{{ event.Date | date }}</td>
+            <td>{{ event.EventName }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

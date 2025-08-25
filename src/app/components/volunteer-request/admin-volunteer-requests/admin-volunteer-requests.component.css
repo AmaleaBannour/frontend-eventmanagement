@@ -1,0 +1,176 @@
+.dashboard-form-container {
+    padding: 20px;
+    background-color: #f5f7fa;
+    min-height: calc(100vh - 40px);
+  }
+  
+  .requests-container {
+    background: #ecf0f1;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .requests-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 28px;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+  }
+  
+  .requests-container h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 2px;
+  }
+  
+  .request-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  
+  .request-details {
+    margin-bottom: 15px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-size: 14px;
+  }
+  
+  .form-group p {
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin: 0;
+  }
+  
+  .status-pending {
+    color: #e67e22;
+  }
+  
+  .status-accepted {
+    color: #27ae60;
+  }
+  
+  .status-rejected {
+    color: #e74c3c;
+  }
+  
+  .request-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .submit-btn {
+    background: #1abc9c;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    flex: 1;
+  }
+  
+  .submit-btn:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+  }
+  
+  .submit-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .reject-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    flex: 1;
+  }
+  
+  .reject-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+  }
+  
+  .reject-btn:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+.requests-section {
+  margin-bottom: 30px;
+}
+
+.requests-section h3 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+}
+
+.request-card.pending {
+  border-left: 4px solid #f39c12;
+}
+
+.request-card.processed {
+  border-left: 4px solid #95a5a6;
+  opacity: 0.9;
+}
+
+.request-card.processed .request-details {
+  opacity: 0.8;
+}
+
+.no-requests {
+  text-align: center;
+  padding: 20px;
+  color: #7f8c8d;
+  font-style: italic;
+}
+  
+  @media (max-width: 768px) {
+    .dashboard-form-container {
+      padding: 15px;
+    }
+    
+    .requests-container {
+      padding: 20px;
+    }
+    
+    .request-actions {
+      flex-direction: column;
+    }
+  }

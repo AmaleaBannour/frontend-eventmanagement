@@ -1,0 +1,140 @@
+<div class="slider-management-container">
+  <div class="header-section">
+    <h2><i class="fas fa-images"></i> إدارة السلايدرز</h2>
+    <button class="add-btn" (click)="showAddForm = !showAddForm">
+      <i class="fas fa-plus"></i>
+      {{ showAddForm ? "إخفاء النموذج" : "إضافة سلايد" }}
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert-message error">
+    <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+    <button class="close-btn" (click)="errorMessage = null">&times;</button>
+  </div>
+
+  <div *ngIf="showAddForm" class="form-container">
+    <form [formGroup]="sliderForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title"><i class="fas fa-heading"></i> عنوان السلايد</label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          placeholder="أدخل عنوان السلايد"
+          [class.invalid]="
+            sliderForm.get('title')?.invalid && sliderForm.get('title')?.touched
+          "
+        />
+        <div
+          *ngIf="
+            sliderForm.get('title')?.invalid && sliderForm.get('title')?.touched
+          "
+          class="error-text"
+        >
+          <i class="fas fa-info-circle"></i> العنوان مطلوب ويجب أن يكون أقل من
+          255 حرفاً
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="image"><i class="fas fa-image"></i> صورة السلايد</label>
+        <div class="file-upload">
+          <input
+            type="file"
+            id="image"
+            (change)="onFileSelect($event)"
+            accept="image/*"
+            [class.invalid]="
+              sliderForm.get('image')?.invalid &&
+              sliderForm.get('image')?.touched
+            "
+          />
+          <label for="image" class="upload-label">
+            <i class="fas fa-cloud-upload-alt"></i> اختر صورة
+          </label>
+        </div>
+        <div
+          *ngIf="
+            sliderForm.get('image')?.invalid && sliderForm.get('image')?.touched
+          "
+          class="error-text"
+        >
+          <i class="fas fa-info-circle"></i> الصورة مطلوبة
+        </div>
+      </div>
+
+      <div *ngIf="imagePreview" class="image-preview">
+        <img [src]="imagePreview" alt="معاينة الصورة" />
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="sliderForm.invalid || isLoading"
+        >
+          <i class="fas fa-save"></i>
+          {{ isLoading ? "جاري الحفظ..." : "حفظ السلايد" }}
+        </button>
+        <button type="button" class="cancel-btn" (click)="cancelAdd()">
+          <i class="fas fa-times"></i> إلغاء
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-container">
+    <div *ngIf="isLoading && sliders.length === 0" class="loading-state">
+      <i class="fas fa-spinner fa-spin"></i> جاري تحميل السلايدرز...
+    </div>
+
+    <div *ngIf="!isLoading && sliders.length === 0" class="empty-state">
+      <i class="fas fa-image"></i>
+      <p>لا توجد سلايدات متاحة</p>
+      <button class="add-btn" (click)="showAddForm = true">
+        <i class="fas fa-plus"></i> إضافة سلايد جديد
+      </button>
+    </div>
+    <div *ngIf="sliders.length > 0" class="slider-table-wrapper">
+      <table class="slider-table">
+        <thead>
+          <tr>
+            <th class="image-col">الصورة</th>
+            <th class="title-col">العنوان</th>
+            <th class="actions-col">الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let slider of sliders">
+            <td class="image-col">
+              <div class="slider-image-container">
+                <img
+                  [src]="getImageUrl(slider.image_path)"
+                  [alt]="slider.title"
+                  class="slider-image"
+                  onerror="this.src='assets/img/placeholder.jpg'"
+                />
+              </div>
+            </td>
+            <td class="title-col">
+              <div class="title-content">
+                {{ slider.title }}
+              </div>
+            </td>
+            <td class="actions-col">
+              <button
+                (click)="deleteSlider(slider.id)"
+                class="delete-btn"
+                [disabled]="isLoading"
+                title="حذف السلايد"
+              >
+                <i class="fas fa-trash-alt"></i>
+                <span class="btn-text">حذف</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

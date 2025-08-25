@@ -1,0 +1,31 @@
+<div class="login-container">
+  <img src="assets/logo.png" alt="Logo" class="logo" />
+  <h2>تسجيل الدخول</h2>
+  <form class="login-form">
+    <div class="form-group">
+      <label for="email">البريد الإلكتروني</label>
+      <input
+        id="email"
+        type="email"
+        [(ngModel)]="email"
+        placeholder="أدخل بريدك الإلكتروني"
+        name="email"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label for="password">كلمة المرور</label>
+      <input
+        id="password"
+        type="password"
+        [(ngModel)]="password"
+        placeholder="أدخل كلمة المرور"
+        name="password"
+        required
+      />
+    </div>
+    <button type="submit" class="login-button" (click)="login()">
+      تسجيل الدخول
+    </button>
+  </form>
+</div>

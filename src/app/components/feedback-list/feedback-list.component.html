@@ -1,0 +1,33 @@
+<div class="feedback-admin-container">
+  <h2>ملاحظات المستخدمين</h2>
+  
+  <div *ngIf="isLoading" class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i> جاري تحميل البيانات...
+  </div>
+  
+  <div *ngIf="!isLoading">
+    <div *ngIf="feedbacks.length === 0" class="no-feedbacks">
+      لا توجد ملاحظات حالياً
+    </div>
+    
+    <div class="feedback-item" 
+         *ngFor="let feedback of feedbacks" 
+         [class.unread]="!feedback.is_read">
+      <div class="feedback-header">
+        <h3>{{ feedback.name }}</h3>
+        <span class="date">{{ feedback.created_at | date:'medium' }}</span>
+        <span *ngIf="feedback.contact_email" class="email">{{ feedback.contact_email }}</span>
+        <button *ngIf="!feedback.is_read" (click)="markAsRead(feedback)">
+          تمت القراءة
+        </button>
+        <button (click)="deleteFeedback(feedback)" class="delete-btn">
+            <i class="fas fa-trash"></i> حذف
+          </button>
+      </div>
+      
+      <div class="feedback-message">
+        {{ feedback.message }}
+      </div>
+    </div>
+  </div>
+</div>

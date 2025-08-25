@@ -1,0 +1,117 @@
+<app-header></app-header>
+<div class="dashboard-form-container">
+  <div class="task-form">
+    <h2>إدارة مخرجات الفعالية</h2>
+    
+    <div class="output-form-section">
+      <h3>إضافة مخرجات جديدة</h3>
+      
+      <div class="form-group">
+        <label>تفاصيل المخرجات:</label>
+        <textarea 
+          [(ngModel)]="newOutput.OutputDetails" 
+          placeholder="أدخل تفاصيل المخرجات..."
+          required></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label>رفع ملف (اختياري):</label>
+        <div class="file-upload-wrapper">
+          <input 
+            type="file" 
+            id="fileUpload"
+            (change)="onFileSelected($event)"
+            class="file-input">
+          <label for="fileUpload" class="file-upload-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            اختر ملف
+          </label>
+          <span *ngIf="selectedFile" class="file-name">{{selectedFile.name}}</span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>تصنيف المخرجات:</label>
+        <div class="categories-container">
+          <div *ngFor="let cat of categories" 
+               class="category-tag"
+               [style.background]="isCategorySelected(cat.CategoryID) ? cat.Color : '#f5f5f5'"
+               [style.border-color]="cat.Color"
+               (click)="toggleCategory(cat.CategoryID)">
+            {{ cat.CategoryName }}
+            <i *ngIf="isCategorySelected(cat.CategoryID)" class="fas fa-check"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button 
+          type="button" 
+          (click)="onSubmit()" 
+          class="submit-btn"
+          [disabled]="!newOutput.OutputDetails || newOutput.categories.length === 0">
+          <i class="fas fa-save"></i> حفظ المخرجات
+        </button>
+      </div>
+    </div>
+    
+    <div class="outputs-list-section">
+      <h3>المخرجات المسجلة</h3>
+   <div class="search-sort-container">
+  <div class="search-box">
+    <input type="text" [(ngModel)]="searchText" 
+           (input)="applyFilters()" 
+           placeholder="ابحث بالتفاصيل أو الأصناف...">
+    <i class="fas fa-search"></i>
+  </div>
+  <div class="sort-options">
+    <select [(ngModel)]="sortDirection" (change)="applyFilters()">
+      <option value="asc">تصاعدي</option>
+      <option value="desc">تنازلي</option>
+    </select>
+  </div>
+  <div class="category-filter">
+    <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+      <option value="">جميع الأصناف</option>
+      <option *ngFor="let cat of categories" [value]="cat.CategoryID">
+        {{cat.CategoryName}}
+      </option>
+    </select>
+  </div>
+</div>
+  
+  <div *ngIf="filteredOutputs.length === 0" class="no-outputs-message">
+    <i class="fas fa-info-circle"></i>
+    لا توجد مخرجات تطابق معايير البحث
+  </div>
+      
+      <div *ngFor="let output of filteredOutputs" class="output-item">
+        <div class="output-header">
+          <span class="output-date">{{ output.created_at | date:'mediumDate' }}</span>
+        </div>
+        
+        <div class="output-content">
+          <p>{{ output.OutputDetails }}</p>
+          
+          <div *ngIf="output.Files" class="output-file">
+    <a [href]="getFileUrl(output.Files)" target="_blank" class="file-link">
+        <i class="fas fa-paperclip"></i> عرض الملف
+    </a>
+    <button (click)="downloadFile(output.Files, output.Files.split('/').pop())" class="download-btn">
+        <i class="fas fa-download"></i> تحميل
+    </button>
+</div>
+          
+          <div class="output-categories">
+            <span *ngFor="let cat of output.categories" 
+                  class="category-badge"
+                  [style.background]="cat.Color">
+              {{ cat.CategoryName }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

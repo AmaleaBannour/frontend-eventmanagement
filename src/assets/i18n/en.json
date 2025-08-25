@@ -1,0 +1,45 @@
+{
+  "FOOTER": {
+    "SOCIAL": {
+      "FACEBOOK": "Facebook",
+      "INSTAGRAM": "Instagram",
+      "YOUTUBE": "YouTube",
+      "FAST_LINK": "Fast Link"
+    },
+    "COPYRIGHT": "© 2025 Syrian Nation Builders."
+  },
+  "HEADER": {
+    "LOGO": {
+      "MAIN": "NATIONAL BUILDING",
+      "SUB": "MOVEMENT"
+    },
+    "NAV": {
+      "HOME": "Home",
+      "EVENTS": "Events",
+      "LOGIN": "Login",
+      "LOGOUT": "Logout",
+      "LANGUAGE": "AR"
+    }
+  },
+  "HOME": {
+    "SLIDER": {
+      "TITLE": "We Build the Future Together",
+      "DESCRIPTION": "Join our movement to rebuild Syria"
+    },
+    "INTRO": {
+      "TITLE": "National Building Movement (NBM)",
+      "DESCRIPTION": "A non-governmental organization working in Syria with a primary objective of promoting social, cultural, and educational development through collaborative and inclusive efforts..."
+    },
+    "FOCUS": {
+      "TITLE": "Community Building Focus Areas"
+    },
+    "VISION": {
+      "TITLE": "Our Vision",
+      "TEXT": "A cohesive society working to rebuild Syria by empowering individuals and promoting cooperation among all segments of society."
+    },
+    "MISSION": {
+      "TITLE": "Our Mission",
+      "TEXT": "Engaging youth in community development through educational, cultural, and social programs that contribute to building a better future."
+    }
+  }
+}

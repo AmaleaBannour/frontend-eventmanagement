@@ -1,0 +1,39 @@
+<div class="users-container">
+  <h2>قائمة المستخدمين</h2>
+
+  <div *ngFor="let roleGroup of groupedUsers">
+    <h3 class="role-header" [attr.role]="roleGroup.role">
+      {{ roleGroup.role }}
+    </h3>
+    <table>
+      <thead>
+        <tr>
+          <th>إجراءات</th>
+          <th>البريد الإلكتروني</th>
+          <th>الاسم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of roleGroup.users">
+          <td>
+            <button
+              (click)="deleteUser(user.UserID)"
+              class="delete-btn"
+              [disabled]="isLoading"
+              title="حذف المستخدم"
+            >
+              <i class="fas fa-trash-alt"></i>
+              <span class="btn-text">حذف</span>
+            </button>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="container mt-4">
+  <h2 class="mb-4">باركود حضور الفعاليات</h2>
+  
+  <div *ngIf="loading" class="text-center">
+    <i class="fas fa-spinner fa-spin fa-2x"></i>
+  </div>
+
+  <div *ngIf="!loading && qrCodes.length === 0" class="alert alert-info">
+    لا توجد أكواد حضور متاحة حالياً
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let qr of qrCodes">
+      <div class="card">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ qr.event_name }}</h5>
+          <img [src]="qr.fullUrl" alt="QR Code" class="img-fluid mb-3">
+          <button class="btn btn-primary" (click)="downloadQR(qr.fullUrl)">
+            <i class="fas fa-download"></i> تحميل
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,187 @@
+.focus-icon,
+.intro-image,
+.vm-card img {
+  display: none;
+}
+.home-page {
+  font-family: "Tajawal", sans-serif;
+  direction: rtl;
+}
+
+.slider-section {
+  height: 500px;
+  position: relative;
+}
+
+swiper-container {
+  width: 100%;
+  height: 100%;
+}
+
+swiper-slide {
+  position: relative;
+}
+
+swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide-content {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  color: white;
+  background-color: rgba(36, 58, 118, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+}
+
+.slide-content h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.intro-section {
+  display: flex;
+  padding: 50px;
+  background-color: #f5f5f5;
+  gap: 40px;
+  align-items: center;
+}
+
+.intro-content {
+  flex: 1;
+}
+
+.intro-content h1 {
+  color: #243a76;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.intro-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.intro-image {
+  flex: 1;
+}
+
+.intro-image img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.focus-areas {
+  padding: 60px 40px;
+  background-color: #243a76;
+  color: white;
+}
+
+.focus-areas h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.focus-card {
+  background-color: white;
+  color: #243a76;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.focus-card:hover {
+  transform: translateY(-10px);
+}
+
+.focus-icon img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 15px;
+}
+
+.focus-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.vision-mission {
+  display: flex;
+  padding: 50px;
+  gap: 30px;
+  background-color: #f5f5f5;
+}
+
+.vm-card {
+  flex: 1;
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+}
+
+.vm-number {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #243a76;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.vm-card img {
+  width: 80px;
+  height: 80px;
+  margin: 20px 0;
+}
+
+.vm-card h3 {
+  color: #243a76;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .intro-section {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+
+  .vision-mission {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+
+  .slide-content {
+    bottom: 20px;
+    right: 20px;
+    max-width: 80%;
+  }
+
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+}

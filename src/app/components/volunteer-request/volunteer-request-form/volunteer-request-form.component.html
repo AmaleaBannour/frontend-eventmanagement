@@ -1,0 +1,53 @@
+<app-header></app-header>
+<div class="dashboard-form-container">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="task-form">
+    <h2>طلب الانضمام للتطوع</h2>
+
+    <div class="form-group">
+      <label>الاسم</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-group">
+      <label>البريد الإلكتروني</label>
+      <input type="email" formControlName="email" />
+    </div>
+
+    <div class="form-group">
+      <label>العمر</label>
+      <input type="number" formControlName="age" />
+    </div>
+
+    <div class="form-group">
+      <label>المستوى التعليمي</label>
+      <select formControlName="education_level">
+        <option value="" disabled selected>اختر المستوى</option>
+        <option value="ابتدائي">ابتدائي</option>
+        <option value="إعدادي">إعدادي</option>
+        <option value="ثانوي">ثانوي</option>
+        <option value="جامعي">جامعي</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>سبب الانضمام (اختياري)</label>
+      <textarea formControlName="motivation"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>ملاحظات إضافية (اختياري)</label>
+      <textarea formControlName="notes"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="submit-btn" [disabled]="form.invalid">
+        إرسال الطلب
+      </button>
+    </div>
+
+    <div *ngIf="submitted" class="success-message">
+      تم إرسال طلبك بنجاح!
+    </div>
+  </form>
+</div>
+<app-footer></app-footer>

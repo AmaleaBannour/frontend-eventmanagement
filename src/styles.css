@@ -1,0 +1,32 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+@import 'swiper/css/autoplay'; 
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+[dir="rtl"] {
+  text-align: right;
+  direction: rtl;
+}
+
+[dir="ltr"] {
+  text-align: left;
+  direction: ltr;
+}
+
+[dir="rtl"] .nav {
+  padding-right: 0;
+  margin-right: 1rem;
+}
+
+[dir="ltr"] .nav {
+  padding-left: 0;
+  margin-left: 1rem;
+}

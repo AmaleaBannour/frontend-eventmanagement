@@ -1,0 +1,9 @@
+<div class="scanner-container">
+  <button (click)="startScan()" [disabled]="isScanning">
+    {{ isScanning ? 'جاري المسح...' : 'بدء مسح QR Code' }}
+  </button>
+  
+  <div *ngIf="scanResult" class="scan-result">
+    <p>نتيجة المسح: {{ scanResult }}</p>
+  </div>
+</div>

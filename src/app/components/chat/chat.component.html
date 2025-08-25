@@ -1,0 +1,78 @@
+<div class="chat-container">
+  <!-- User List Sidebar -->
+  <div class="user-list">
+    <h3>المحادثات</h3>
+    <ul>
+      <li
+        *ngFor="let user of users"
+        (click)="selectUser(user.id)"
+        [class.selected]="selectedUser === user.UserID"
+      >
+        <div class="user-avatar">
+          {{ getUserInitials(user.name) }}
+        </div>
+        <div class="user-info">
+          <div class="user-name">{{ user.name }}</div>
+          <div class="user-status">متصل</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Chat Window -->
+  <div class="chat-window">
+    <!-- Chat Header -->
+    <div class="chat-header" *ngIf="selectedUser">
+      <div class="user-avatar">
+        {{ getUserInitials(getSelectedUserName()) }}
+      </div>
+      <div class="chat-header-info">
+        <h4>{{ getSelectedUserName() }}</h4>
+        <p>متصل الآن</p>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="messages">
+      <div *ngIf="messages.length === 0 && selectedUser" class="no-messages">
+        لا توجد رسائل بعد. ابدأ المحادثة الآن!
+      </div>
+
+      <div
+        *ngFor="let message of messages"
+        class="message"
+        [class.sent]="message.from_user_id === fromUserId"
+        [class.received]="message.from_user_id !== fromUserId"
+      >
+        <div class="message-bubble">
+          <div class="message-content">
+            {{ message.message }}
+          </div>
+          <div class="message-time">
+            {{ message.created_at | date : "HH:mm" }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="message-input-container" *ngIf="selectedUser">
+      <textarea
+        class="message-input"
+        [(ngModel)]="newMessage"
+        placeholder="اكتب رسالتك هنا..."
+        (keydown.enter)="onEnterPress($any($event))"
+        rows="1"
+      ></textarea>
+      <button
+        class="send-button"
+        (click)="sendMessage()"
+        [disabled]="!newMessage.trim()"
+      >
+        <svg class="send-icon" viewBox="0 0 24 24">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

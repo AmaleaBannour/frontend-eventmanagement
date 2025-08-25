@@ -1,0 +1,49 @@
+<div class="task-container">
+  <div class="task-header">
+    <h2>المهام المسندة إليك</h2>
+
+    <button class="task-notifications-btn" (click)="viewTaskNotifications()">
+      <i class="fas fa-bell"></i>
+      <span *ngIf="unreadTaskNotifications > 0" class="notification-count">
+        {{ unreadTaskNotifications }}
+      </span>
+    </button>
+  </div>
+  <div class="task-controls">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="ابحث في المهام..."
+      (input)="filterTasks()"
+    />
+
+    <div class="task-sort">
+      <span>ترتيب حسب: </span>
+      <button (click)="sortTasks('created_at')">أحدث</button>
+      <button (click)="sortTasks('TaskName')">الاسم</button>
+      <button (click)="sortTasks('Status')">الحالة</button>
+    </div>
+  </div>
+
+  <div *ngIf="filteredTasks.length === 0" class="no-tasks">
+    لا توجد مهام مسندة إليك حالياً
+  </div>
+
+  <div *ngFor="let task of filteredTasks" class="task-card">
+    <h3>{{ task.TaskName }}</h3>
+    <div class="task-detail">
+      <span>الحالة:</span>
+      <select [(ngModel)]="task.Status" (change)="updateTaskStatus(task)">
+        <option value="Pending">معلقة</option>
+        <option value="In Progress">قيد التنفيذ</option>
+        <option value="Completed">مكتملة</option>
+      </select>
+    </div>
+    <div *ngIf="task.Recurrence" class="task-detail">
+      <span>التكرار:</span> {{ task.Recurrence }}
+    </div>
+    <div class="task-detail">
+      <span>تاريخ الإنشاء:</span> {{ task.created_at | date : "medium" }}
+    </div>
+  </div>
+</div>

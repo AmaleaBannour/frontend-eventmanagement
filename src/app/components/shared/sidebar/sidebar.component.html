@@ -1,0 +1,76 @@
+<aside class="sidebar">
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard/home" class="sidebar-link">
+      <i class="fas fa-home"></i> الرئيسية
+    </a>
+
+    <ng-container
+      *ngIf="authService.isAdmin() || authService.isTechnicalManager()"
+    >
+      <a
+        routerLink="/dashboard/users"
+        class="sidebar-link"
+        *ngIf="authService.isAdmin()"
+      >
+        <i class="fas fa-users"></i> المستخدمين
+      </a>
+      <a routerLink="/dashboard/volunteer-requests" class="sidebar-link" *ngIf="authService.isAdmin()">
+        <i class="fas fa-user-clock"></i> طلبات الانضمام
+      </a>
+      <a
+        routerLink="/dashboard/create-member"
+        class="sidebar-link"
+        *ngIf="authService.isAdmin()"
+      >
+        <i class="fas fa-user-plus"></i> إضافة أعضاء
+      </a>
+      <a routerLink="/dashboard/events" class="sidebar-link">
+        <i class="fas fa-calendar-alt"></i> الفعاليات
+      </a>
+      <a routerLink="/dashboard/new-event" class="sidebar-link">
+        <i class="fas fa-plus-circle"></i> فعالية جديدة
+      </a>
+      <a routerLink="/dashboard/assign-task" class="sidebar-link">
+        <i class="fas fa-tasks"></i> إسناد مهام
+      </a>
+
+      <a
+        routerLink="/dashboard/add-slide"
+        class="sidebar-link"
+        *ngIf="authService.isAdmin()"
+      >
+        <i class="fas fa-images"></i> إضافة سلايد
+      </a>
+    </ng-container>
+
+    <a
+      routerLink="/dashboard/my-tasks"
+      class="sidebar-link"
+      *ngIf="authService.isMember()"
+    >
+      <i class="fas fa-list-check"></i> مهامي
+    </a>
+
+<a 
+  routerLink="/dashboard/my-qrcodes" 
+  class="sidebar-link"
+  *ngIf="authService.isMember()"
+>
+  <i class="fas fa-qrcode"></i> باركود الحضور
+</a>
+
+      <a routerLink="/dashboard/feedbacks" class="sidebar-link">
+      <i class="fas fa-comments"></i> البريد
+    </a>
+    
+    <a routerLink="/dashboard/chat" class="sidebar-link">
+      <i class="fas fa-comments"></i> المحادثات
+    </a>
+    <a routerLink="/dashboard/notifications" class="sidebar-link">
+      <i class="fas fa-bell"></i> الإشعارات
+    </a>
+    <a routerLink="/dashboard/settings" class="sidebar-link">
+      <i class="fas fa-cogs"></i> الإعدادات
+    </a>
+  </nav>
+</aside>

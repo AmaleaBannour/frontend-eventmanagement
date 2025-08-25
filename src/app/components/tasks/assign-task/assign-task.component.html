@@ -1,0 +1,41 @@
+<div class="dashboard-form-container">
+  <div class="task-form">
+    <h2>إسناد مهمة</h2>
+
+    <div class="form-group">
+      <label>اسم المهمة:</label>
+      <input type="text" [(ngModel)]="taskData.TaskName" required />
+    </div>
+
+    <div class="form-group">
+      <label>إسناد إلى عضو:</label>
+      <select [(ngModel)]="taskData.AssignedTo" required>
+        <option [ngValue]="null" disabled selected>اختر عضوا...</option>
+        <option *ngFor="let member of members" [value]="member.UserID">
+          {{ member.name }} (ID: {{ member.UserID }})
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>الحالة:</label>
+      <select [(ngModel)]="taskData.Status">
+        <option value="Pending">معلقة</option>
+        <option value="Completed">مكتملة</option>
+        <option value="In Progress">قيد التنفيذ</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>التكرار:</label>
+      <input type="text" [(ngModel)]="taskData.Recurrence" />
+    </div>
+
+    <button
+      (click)="assignTask()"
+      [disabled]="!taskData.AssignedTo || !taskData.TaskName"
+    >
+      إسناد المهمة
+    </button>
+  </div>
+</div>
